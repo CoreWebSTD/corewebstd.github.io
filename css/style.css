@@ -139,3 +139,14 @@ header {
   line-height: 1.5;
   opacity: 0.8;
 }
+
+/* Como funciona */
+
+.passos {
+  list-style: decimal-leading-zero inside;
+}
+
+.passos li::marker {
+  color: var(--roxo-claro);
+  font-family: "Space Mono", monospace;
+}
