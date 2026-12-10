@@ -150,3 +150,13 @@ header {
   color: var(--roxo-claro);
   font-family: "Space Mono", monospace;
 }
+
+/* Portfólio */
+
+.cartao a {
+    color: var(--roxo-claro);
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+    margin-top: 16px;
+}
