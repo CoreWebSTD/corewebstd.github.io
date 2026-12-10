@@ -160,3 +160,14 @@ header {
     display: inline-block;
     margin-top: 16px;
 }
+
+/* Contato */
+
+#contato {
+    text-align: center;
+}
+
+.convite {
+    margin-bottom: 32px;
+    opacity: 0.8;
+}
