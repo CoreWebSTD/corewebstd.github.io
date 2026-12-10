@@ -1,5 +1,6 @@
+/* Base */
 html {
-    scroll-padding-top: 100px;
+  scroll-padding-top: 100px;
 }
 
 :root {
@@ -22,6 +23,7 @@ body {
   color: var(--lavanda);
 }
 
+/* Elementos comuns */
 h1 {
   font-family: "Anton", sans-serif;
   text-transform: uppercase;
@@ -29,6 +31,36 @@ h1 {
   margin-bottom: 32px;
 }
 
+.etiqueta {
+  font-size: smaller;
+  color: var(--roxo-claro);
+  font-family: "Space Mono", monospace;
+  margin-bottom: 16px;
+}
+
+section {
+  padding: 80px 28px;
+}
+
+.botao {
+  padding: 14px 28px;
+  border-radius: 999px;
+  color: inherit;
+  text-decoration: none;
+  border: 2px solid transparent;
+  display: inline-block;
+  margin-right: 12px;
+}
+
+.botao-principal {
+  background-color: var(--roxo);
+}
+
+.botao-secundario {
+  border: 2px solid var(--roxo-claro);
+}
+
+/* Menu */
 nav {
   display: flex;
   flex-direction: row;
@@ -50,11 +82,20 @@ nav a {
   text-decoration: none;
 }
 
-.etiqueta {
-  font-size: smaller;
-  color: var(--roxo-claro);
-  font-family: "Space Mono", monospace;
-  margin-bottom: 16px;
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(11, 8, 18, 0.6);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  z-index: 10;
+}
+
+/* Inicio */
+#inicio {
+  padding-top: 120px;
 }
 
 .faixa {
@@ -68,54 +109,18 @@ nav a {
   color: var(--roxo-mais-claro);
 }
 
-.botao {
-  padding: 14px 28px;
-  border-radius: 999px;
-  color: inherit;
-  text-decoration: none;
-  border: 2px solid transparent;
-  display: inline-block;
-  margin-right: 12px;
-}
-
-.botao-principal {
-  background-color: var(--roxo);
-}
-
-.botao-secundario {
-  border: 2px solid var(--roxo-claro);
-}
-
-section {
-  padding: 80px 28px;
-}
+/* Serviços */
 
 .cartoes {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
 }
 
 .cartao {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1) ;
-    border-radius: 24px;
-    padding: 32px;
-    backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  padding: 32px;
+  backdrop-filter: blur(16px);
 }
-
-header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    background: rgba(11, 8, 18, 0.6);
-    backdrop-filter: blur(16px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    z-index: 10;
-}
-
-#inicio {
-    padding-top: 120px;
-}
-
