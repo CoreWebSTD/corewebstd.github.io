@@ -18,7 +18,11 @@ html {
 }
 
 body {
-  background-color: var(--preto);
+  background:
+    radial-gradient(circle at 15% 10%, rgba(91, 33, 208, 0.35), transparent 40%),
+    radial-gradient(circle at 85% 60%, rgba(155, 123, 240, 0.2), transparent 35%),
+    var(--preto);
+  background-attachment: fixed;
   font-family: "Poppins", sans-serif;
   color: var(--lavanda);
 }
