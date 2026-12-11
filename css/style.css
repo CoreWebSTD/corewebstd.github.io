@@ -252,4 +252,9 @@ footer a {
   .logo img {
     height: 32px;
   }
+
+  .chamada {
+    justify-content: center;
+    text-align: center;
+  }
 }
