@@ -1,13 +1,13 @@
 /* Base */
 html {
-  scroll-padding-top: 100px;
+  scroll-padding-top: 120px;
 }
 
 :root {
   --roxo: #5b21d0;
   --preto: #0b0812;
   --lavanda: #f2eff8;
-  --roxo-claro: #9b7bf0;
+  --roxo-claro: #9e82fb;
   --roxo-mais-claro: #c9b6ff;
 }
 
@@ -26,7 +26,7 @@ body {
     ),
     radial-gradient(
       circle at 85% 60%,
-      rgba(155, 123, 240, 0.2),
+      rgba(158, 130, 251, 0.2),
       transparent 35%
     ),
     var(--preto);
@@ -77,6 +77,27 @@ section {
   border: 2px solid var(--roxo-claro);
 }
 
+.chamada {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 24px 32px;
+  border-radius: 24px;
+  background: rgba(91, 33, 208, 0.15);
+  border: 1px solid rgba(158, 130, 251, 0.3);
+}
+
+.chamada p {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.chamada .botao {
+  margin-right: 0;
+}
+
 /* Menu */
 nav {
   display: flex;
@@ -117,7 +138,7 @@ header {
 
 /* Inicio */
 #inicio {
-  padding-top: 120px;
+  padding-top: 150px;
 }
 
 .faixa {
