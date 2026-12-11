@@ -66,7 +66,13 @@ section {
   text-decoration: none;
   border: 2px solid transparent;
   display: inline-block;
-  margin-right: 12px;
+  white-space: nowrap;
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .botao-principal {
@@ -92,10 +98,6 @@ section {
 .chamada p {
   font-size: 18px;
   font-weight: 500;
-}
-
-.chamada .botao {
-  margin-right: 0;
 }
 
 /* Menu */
@@ -210,12 +212,18 @@ header {
   opacity: 0.8;
 }
 
+#contato .botoes {
+  justify-content: center;
+}
+
 /* Rodapé */
 
 footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
   padding: 32px 28px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   font-size: 14px;
@@ -236,8 +244,8 @@ footer a {
   }
 
   nav ul {
-    gap: 16px;
-    font-size: 14px;
+    gap: 12px;
+    font-size: 13px;
     justify-content: center;
   }
 
