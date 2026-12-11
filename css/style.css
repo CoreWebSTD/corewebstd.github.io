@@ -180,6 +180,38 @@ header {
   opacity: 0.8;
 }
 
+/* Incluso */
+
+.incluso {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.incluso li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.incluso li::before {
+  content: "✓";
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--roxo);
+  font-size: 14px;
+  font-weight: 600;
+}
+
 /* Como funciona */
 
 .passos {
@@ -199,6 +231,91 @@ header {
   font-weight: 600;
   display: inline-block;
   margin-top: 16px;
+}
+
+/* Quem somos */
+
+.pessoa img,
+.foto-vazia {
+  display: block;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 2px solid var(--roxo-claro);
+  object-fit: cover;
+  margin-bottom: 20px;
+}
+
+.foto-vazia {
+  display: grid;
+  place-items: center;
+  background: rgba(91, 33, 208, 0.3);
+  font-family: "Space Mono", monospace;
+  font-size: 24px;
+  color: var(--roxo-mais-claro);
+}
+
+.pessoa h3 {
+  margin-bottom: 4px;
+}
+
+.pessoa .papel {
+  font-family: "Space Mono", monospace;
+  font-size: 14px;
+  color: var(--roxo-claro);
+  opacity: 1;
+  margin-bottom: 12px;
+}
+
+/* Dúvidas */
+
+.perguntas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 760px;
+}
+
+.perguntas details {
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.perguntas details[open] {
+  border-color: rgba(158, 130, 251, 0.4);
+}
+
+.perguntas summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+
+.perguntas summary::-webkit-details-marker {
+  display: none;
+}
+
+.perguntas summary::after {
+  content: "+";
+  font-family: "Space Mono", monospace;
+  font-size: 20px;
+  color: var(--roxo-claro);
+}
+
+.perguntas details[open] summary::after {
+  content: "−";
+}
+
+.perguntas details p {
+  padding: 0 24px 20px;
+  line-height: 1.6;
+  opacity: 0.8;
 }
 
 /* Contato */
