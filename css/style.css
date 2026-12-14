@@ -18,7 +18,7 @@
 
   --borda-x: clamp(20px, 4vw, 56px);
   --largura: 1440px;
-  --altura-header: 76px;
+  --altura-header: 92px;
 
   /* curva de mola: o JS troca por uma linear() calculada com física */
   --mola: cubic-bezier(0.2, 1.25, 0.35, 1);
@@ -359,7 +359,11 @@ nav {
 }
 
 .logo img {
-  height: 40px;
+  height: 54px;
+}
+
+nav .meta {
+  font-size: 13px;
 }
 
 .meta-topo {
@@ -368,14 +372,14 @@ nav {
 
 nav ul {
   display: flex;
-  gap: 32px;
+  gap: 40px;
   list-style: none;
 }
 
 nav ul a {
   position: relative;
   font-family: "Space Mono", monospace;
-  font-size: 13px;
+  font-size: 15px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   text-decoration: none;
@@ -399,18 +403,48 @@ nav ul a:hover::after {
   scale: 1 1;
 }
 
+/* botão de 3 traços: cada traço é um <span>; ao abrir, viram um X */
 .menu-botao {
   display: none;
   position: relative;
   z-index: 2;
-  padding: 10px 16px;
+  width: 48px;
+  height: 48px;
+  padding: 0;
   border: 2px solid var(--lavanda);
   background: transparent;
-  color: var(--lavanda);
-  font: 700 12px "Space Mono", monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   cursor: pointer;
+  touch-action: manipulation;
+}
+
+.menu-botao span {
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  height: 2px;
+  background: var(--lavanda);
+  transition:
+    translate 0.5s var(--mola),
+    rotate 0.5s var(--mola),
+    opacity 0.2s;
+}
+
+.menu-botao span:nth-child(1) { top: 14px; }
+.menu-botao span:nth-child(2) { top: 21px; }
+.menu-botao span:nth-child(3) { top: 28px; }
+
+.menu-botao[aria-expanded="true"] span:nth-child(1) {
+  translate: 0 7px;
+  rotate: 45deg;
+}
+
+.menu-botao[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-botao[aria-expanded="true"] span:nth-child(3) {
+  translate: 0 -7px;
+  rotate: -45deg;
 }
 
 .progresso {
@@ -551,18 +585,10 @@ nav ul a:hover::after {
   justify-self: end;
   width: 100%;
   max-width: 460px;
-  margin-top: -88px;
+  margin-top: 32px;
   padding: 32px;
   background: var(--lavanda);
   color: var(--preto);
-}
-
-.intro .id-tag {
-  position: absolute;
-  top: 20px;
-  right: 24px;
-  color: var(--roxo);
-  font-weight: 700;
 }
 
 .intro .seta-canto {
@@ -599,37 +625,6 @@ nav ul a:hover::after {
 .intro-lista li {
   padding: 6px 0;
   border-bottom: 1px solid var(--linha-escura);
-}
-
-/* ---------- Letreiro (faixa que corre) ---------- */
-.letreiro {
-  overflow: hidden;
-  padding: 18px 0;
-  background: var(--roxo);
-  border-block: 1px solid var(--linha);
-}
-
-.letreiro-trilho {
-  display: flex;
-  align-items: center;
-  width: max-content;
-  will-change: transform;
-}
-
-.letreiro span {
-  font-family: "Anton", sans-serif;
-  font-size: clamp(28px, 3.6vw, 52px);
-  line-height: 1;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.letreiro i {
-  flex-shrink: 0;
-  width: 14px;
-  height: 14px;
-  margin: 0 32px;
-  background: var(--lavanda);
 }
 
 /* ---------- Serviços ---------- */
@@ -723,7 +718,10 @@ nav ul a:hover::after {
   translate: 8px 0;
 }
 
+/* a miniatura é um "container": as medidas em cqw dentro dela são
+   porcentagens da largura dela, então o desenho todo cresce junto */
 .miniatura {
+  container-type: inline-size;
   position: relative;
   overflow: hidden;
   aspect-ratio: 16 / 10;
@@ -740,36 +738,61 @@ nav ul a:hover::after {
   scale: 1.06;
 }
 
+/* mini versão do topo do site: logo, menu, título, papel e círculo */
 .mini-logo {
-  top: 10%;
-  left: 8%;
-  width: 22%;
-  height: 6%;
+  top: 7%;
+  left: 6%;
+  width: 16%;
+  height: 4%;
   background: var(--roxo-claro);
 }
 
+.mini-menu {
+  top: 8%;
+  right: 6%;
+  width: 26%;
+  height: 2%;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(242, 239, 248, 0.45) 0 18%,
+    transparent 18% 26%
+  );
+}
+
+.mini-papel {
+  top: 18%;
+  right: 6%;
+  width: 34%;
+  height: 62%;
+  background: var(--lavanda);
+}
+
+.mini-circulo {
+  top: 26%;
+  right: 14%;
+  width: 32%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--roxo);
+}
+
 .mini-titulo {
-  top: 28%;
-  left: 8%;
+  top: 22%;
+  left: 6%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   font-family: "Anton", sans-serif;
-  font-size: clamp(11px, 1.15vw, 17px);
-  line-height: 0.95;
+  font-size: 8.6cqw;
+  line-height: 1.08;
   text-transform: uppercase;
 }
 
 .mini-titulo b {
   font-weight: 400;
   background: var(--roxo);
-}
-
-.mini-circulo {
-  top: 16%;
-  right: 8%;
-  width: 34%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--roxo);
-  box-shadow: 18px -8px 0 -2px var(--lavanda);
+  padding: 0 0.08em;
+  margin-left: -0.08em;
 }
 
 .projeto-vaga .miniatura {
@@ -1065,7 +1088,18 @@ nav ul a:hover::after {
 #duvidas {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
-  gap: 48px;
+  align-items: start;
+  column-gap: 48px;
+}
+
+/* a linha da etiqueta atravessa as duas colunas e serve de linha de cima
+   das perguntas: assim fica uma linha só, na mesma altura */
+#duvidas .etiqueta {
+  grid-column: 1 / -1;
+}
+
+#duvidas .perguntas {
+  border-top: none;
 }
 
 .perguntas {
@@ -1302,6 +1336,10 @@ body > footer a:hover {
     gap: 24px;
   }
 
+  nav ul {
+    gap: 24px;
+  }
+
   .meta-topo {
     display: none;
   }
@@ -1312,23 +1350,6 @@ body > footer a:hover {
 
   nav ul {
     justify-content: end;
-  }
-
-  #inicio {
-    grid-template-columns: 1fr 1fr;
-    grid-template-areas:
-      "titulo titulo"
-      "simbolo intro";
-    row-gap: 48px;
-  }
-
-  .simbolo {
-    justify-self: start;
-  }
-
-  .intro {
-    margin-top: 0;
-    align-self: end;
   }
 
   .dupla {
@@ -1354,7 +1375,11 @@ body > footer a:hover {
 
   #duvidas {
     grid-template-columns: 1fr;
-    gap: 0;
+  }
+
+  /* numa coluna só, as perguntas ficam embaixo do título e voltam a ter linha em cima */
+  #duvidas .perguntas {
+    border-top: 1px solid var(--linha);
   }
 
   .contato-lado {
@@ -1376,23 +1401,10 @@ body > footer a:hover {
   }
 }
 
-/* ---------- Celular ---------- */
-@media (max-width: 700px) {
-  :root {
-    --altura-header: 64px;
-  }
-
-  section {
-    padding-top: 80px;
-    padding-bottom: 80px;
-  }
-
+/* ---------- Menu de 3 traços (tablet e celular) ---------- */
+@media (max-width: 960px) {
   nav {
     grid-template-columns: 1fr auto;
-  }
-
-  .logo img {
-    height: 32px;
   }
 
   .meta-ano {
@@ -1403,7 +1415,7 @@ body > footer a:hover {
     display: block;
   }
 
-  /* menu em tela cheia */
+  /* menu em tela cheia, desce do topo */
   nav ul {
     position: fixed;
     inset: 0;
@@ -1432,13 +1444,47 @@ body > footer a:hover {
 
   nav ul a {
     font-family: "Anton", sans-serif;
-    font-size: 52px;
+    font-size: clamp(44px, 12vw, 72px);
     letter-spacing: 0;
     line-height: 1.1;
   }
 
   nav ul a::after {
     display: none;
+  }
+
+  /* topo: título em cima, símbolo e introdução lado a lado embaixo */
+  #inicio {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "titulo titulo"
+      "simbolo intro";
+    row-gap: 48px;
+  }
+
+  .simbolo {
+    justify-self: start;
+  }
+
+  .intro {
+    margin-top: 0;
+    align-self: end;
+  }
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 700px) {
+  :root {
+    --altura-header: 64px;
+  }
+
+  section {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+
+  .logo img {
+    height: 38px;
   }
 
   h1 {
@@ -1520,11 +1566,6 @@ body > footer a:hover {
     text-align: center;
   }
 
-  .intro .id-tag {
-    position: static;
-    margin-bottom: 8px;
-  }
-
   .intro .botoes {
     justify-content: center;
   }
@@ -1565,10 +1606,6 @@ body > footer a:hover {
   .miniatura {
     grid-column: 1 / -1;
     grid-row: 2;
-  }
-
-  .mini-titulo {
-    font-size: 20px;
   }
 
   .incluso-grade {

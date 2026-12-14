@@ -2,8 +2,8 @@
    CoreWeb — movimento
    1. Preferências   2. Mola + laço central   3. Curva de mola no CSS
    4. Revelação ao rolar   5. Rolagem (parallax, header, progresso)
-   6. Letreiro   7. Toque com mola + botões magnéticos
-   8. Grade de pixels   9. Acordeão   10. Menu do celular
+   7. Toque com mola + botões magnéticos
+   8. Grade de pixels   9. Acordeão   10. Menu de 3 traços
    ========================================================= */
 
 (() => {
@@ -124,15 +124,21 @@
     matriz.append(frag);
   }
 
-  // ---------- 10. Menu do celular (funciona mesmo com movimento reduzido) ----------
+  // ---------- 10. Menu de 3 traços (funciona mesmo com movimento reduzido) ----------
+  // O CSS desenha os traços e transforma em X quando aria-expanded="true".
   const botaoMenu = document.querySelector(".menu-botao");
   const menu = document.getElementById("menu");
 
   function definirMenu(abrir) {
     botaoMenu.setAttribute("aria-expanded", String(abrir));
-    botaoMenu.textContent = abrir ? "Fechar" : "Menu";
+    botaoMenu.setAttribute("aria-label", abrir ? "Fechar menu" : "Abrir menu");
     document.body.classList.toggle("menu-aberto", abrir);
   }
+
+  // Se a tela crescer até o tamanho de PC com o menu aberto, fecha ele.
+  matchMedia("(min-width: 961px)").addEventListener("change", (e) => {
+    if (e.matches) definirMenu(false);
+  });
 
   botaoMenu.addEventListener("click", () => {
     definirMenu(botaoMenu.getAttribute("aria-expanded") !== "true");
@@ -255,60 +261,10 @@
     animar(cena);
   }
 
-  // ---------- 6. Letreiro ----------
-  // Corre sozinho e acelera conforme a velocidade da rolagem, no sentido dela.
-  const letreiro = document.querySelector(".letreiro");
-  const trilho = document.querySelector(".letreiro-trilho");
-  const original = trilho.innerHTML;
-  while (trilho.scrollWidth < innerWidth * 1.5) trilho.innerHTML += original;
-  trilho.innerHTML += trilho.innerHTML; // duas metades iguais para dar a volta sem emenda
-
-  let posicao = 0;
-  let sentido = 1;
-  let velocidadeRolagem = 0;
-  const impulso = new Mola(0, { rigidez: 30, amortecimento: 10 });
-  let letreiroVisivel = false;
-  let letreiroAtivo = false;
-
-  function correrLetreiro(dt) {
-    if (!letreiroVisivel) {
-      letreiroAtivo = false;
-      return false;
-    }
-    impulso.alvo = Math.min(Math.abs(velocidadeRolagem) * 0.35, 900);
-    velocidadeRolagem *= 0.9;
-    impulso.passo(dt);
-
-    const metade = trilho.scrollWidth / 2;
-    posicao -= (60 + impulso.valor) * sentido * dt;
-    if (posicao <= -metade) posicao += metade;
-    if (posicao > 0) posicao -= metade;
-    trilho.style.transform = `translate3d(${posicao.toFixed(2)}px, 0, 0)`;
-  }
-
-  new IntersectionObserver(([entrada]) => {
-    letreiroVisivel = entrada.isIntersecting;
-    if (letreiroVisivel && !letreiroAtivo) {
-      letreiroAtivo = true;
-      animar(correrLetreiro);
-    }
-  }).observe(letreiro);
-
   // ---------- 5c. Eventos de rolagem e mouse ----------
-  let yAnterior = scrollY;
-  let tempoAnterior = performance.now();
-
   addEventListener(
     "scroll",
     () => {
-      const agora = performance.now();
-      const dy = scrollY - yAnterior;
-      const dt = Math.max((agora - tempoAnterior) / 1000, 1 / 120);
-      velocidadeRolagem = dy / dt;
-      if (dy !== 0) sentido = dy > 0 ? 1 : -1;
-      yAnterior = scrollY;
-      tempoAnterior = agora;
-
       atualizarHeader();
       rolou = true;
       acordarCena();
@@ -343,7 +299,8 @@
   tocaveis.forEach((el) => {
     const forte = el.matches(".botao, .bloco-cta, .menu-botao");
     const encolhe = forte ? 0.93 : 0.98;
-    const magnetico = temMouse && el.matches(".botao, .bloco-cta");
+    // Ímã só nos botões (o bloco grande se mexeria demais).
+    const magnetico = temMouse && el.matches(".botao");
 
     const escala = new Mola(1, { rigidez: 420, amortecimento: 20 });
     const x = new Mola(0, { rigidez: 170, amortecimento: 14 });
@@ -388,8 +345,10 @@
     if (magnetico) {
       el.addEventListener("pointermove", (e) => {
         const caixa = el.getBoundingClientRect();
-        x.alvo = (e.clientX - (caixa.left + caixa.width / 2) + x.valor) * 0.25;
-        y.alvo = (e.clientY - (caixa.top + caixa.height / 2) + y.valor) * 0.35;
+        // puxa de leve na direção do cursor, no máximo 6px para os lados e 4px para cima/baixo
+        const limitar = (valor, max) => Math.max(-max, Math.min(max, valor));
+        x.alvo = limitar((e.clientX - (caixa.left + caixa.width / 2) + x.valor) * 0.15, 6);
+        y.alvo = limitar((e.clientY - (caixa.top + caixa.height / 2) + y.valor) * 0.2, 4);
         acordar();
       });
     }

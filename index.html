@@ -15,9 +15,9 @@
       href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/style.css?v=6" />
+    <link rel="stylesheet" href="css/style.css?v=9" />
     <link rel="icon" type="image/svg+xml" href="img/coreweb-simbolo-lavanda.svg" />
-    <script src="js/main.js?v=6" defer></script>
+    <script src="js/main.js?v=9" defer></script>
   </head>
 
   <body>
@@ -34,8 +34,9 @@
           type="button"
           aria-expanded="false"
           aria-controls="menu"
+          aria-label="Abrir menu"
         >
-          Menu
+          <span></span><span></span><span></span>
         </button>
         <ul id="menu">
           <li><a href="#servicos">Serviços</a></li>
@@ -75,7 +76,6 @@
         </div>
 
         <article class="intro" data-revelar>
-          <p class="meta id-tag">ID: CW/2026/01</p>
           <span class="seta-canto" aria-hidden="true">↘</span>
           <h2>Introdução</h2>
           <p>A gente cria sites que fazem o seu negócio ser visto e chamado.</p>
@@ -90,15 +90,6 @@
           </div>
         </article>
       </section>
-
-      <div class="letreiro" aria-hidden="true">
-        <div class="letreiro-trilho">
-          <span>Lojas online</span><i></i>
-          <span>Sites para profissionais</span><i></i>
-          <span>Páginas de apresentação</span><i></i>
-          <span>Feito pela CoreWeb</span><i></i>
-        </div>
-      </div>
 
       <!-- SERVIÇOS -->
       <section id="servicos">
@@ -149,8 +140,12 @@
               <span class="codigo-barras vertical" aria-hidden="true"></span>
               <div class="miniatura" aria-hidden="true">
                 <span class="mini-logo"></span>
-                <span class="mini-titulo">Seu negócio<br />merece<br /><b>um site</b></span>
+                <span class="mini-menu"></span>
+                <span class="mini-papel"></span>
                 <span class="mini-circulo"></span>
+                <span class="mini-titulo"
+                  ><span>Seu</span><span>negócio</span><span>merece</span><b>um site</b></span
+                >
               </div>
               <div class="projeto-info">
                 <h3>Site da CoreWeb</h3>
@@ -321,10 +316,8 @@
 
       <!-- DÚVIDAS -->
       <section id="duvidas">
-        <div class="duvidas-cabeca">
-          <p class="etiqueta">// dúvidas</p>
-          <h2 data-revelar>Perguntas frequentes</h2>
-        </div>
+        <p class="etiqueta">// dúvidas</p>
+        <h2 data-revelar>Perguntas frequentes</h2>
         <div class="perguntas" data-revelar-grupo>
           <details data-revelar>
             <summary>Quanto custa um site?</summary>
