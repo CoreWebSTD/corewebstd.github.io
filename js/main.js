@@ -1,23 +1,10 @@
-/* =========================================================
-   CoreWeb — movimento
-   1. Preferências   2. Mola + laço central   3. Curva de mola no CSS
-   4. Revelação ao rolar   5. Rolagem (parallax, header, progresso)
-   7. Toque com mola + botões magnéticos
-   8. Grade de pixels   9. Acordeão   10. Menu de 3 traços
-   ========================================================= */
-
 (() => {
   const raiz = document.documentElement;
 
-  // ---------- 1. Preferências ----------
-  // Se a pessoa pediu menos movimento ao sistema, nenhum efeito roda.
   const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // Mouse de verdade (não toque): só aí os botões ficam magnéticos.
+
   const temMouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  // ---------- 2. Mola + laço central ----------
-  // Uma mola puxa "valor" em direção a "alvo". A rigidez é a força da mola;
-  // o amortecimento é o atrito que faz ela parar de balançar.
   class Mola {
     constructor(valor = 0, { rigidez = 170, amortecimento = 22, massa = 1 } = {}) {
       this.valor = valor;
@@ -48,9 +35,6 @@
     }
   }
 
-  // Um único requestAnimationFrame para o site todo. Cada efeito registra
-  // uma função; quando ela devolve false, sai da lista. Sem tarefas, o laço
-  // para e o navegador descansa.
   const tarefas = new Set();
   let rodando = false;
   let ultimoQuadro = 0;
@@ -74,9 +58,6 @@
     }
   }
 
-  // ---------- 3. Curva de mola no CSS ----------
-  // Simula a mola de 0 a 1 e transforma o caminho numa curva linear(...).
-  // Assim as transições do CSS também usam física de mola.
   function curvaDeMola(rigidez = 170, amortecimento = 19) {
     const mola = new Mola(0, { rigidez, amortecimento });
     mola.alvo = 1;
@@ -104,8 +85,6 @@
     raiz.style.setProperty("--mola-duracao", `${duracao.toFixed(2)}s`);
   }
 
-  // ---------- 8. Grade de pixels (montada antes da revelação) ----------
-  // Barras que sobem da esquerda para a direita: "antes" e "depois" do site.
   const matriz = document.querySelector(".matriz");
   if (matriz) {
     const alturas = [1, 1, 2, 2, 2, 3, 3, 4, 5, 5, 6, 7];
@@ -124,8 +103,6 @@
     matriz.append(frag);
   }
 
-  // ---------- 10. Menu de 3 traços (funciona mesmo com movimento reduzido) ----------
-  // O CSS desenha os traços e transforma em X quando aria-expanded="true".
   const botaoMenu = document.querySelector(".menu-botao");
   const menu = document.getElementById("menu");
 
@@ -135,7 +112,6 @@
     document.body.classList.toggle("menu-aberto", abrir);
   }
 
-  // Se a tela crescer até o tamanho de PC com o menu aberto, fecha ele.
   matchMedia("(min-width: 961px)").addEventListener("change", (e) => {
     if (e.matches) definirMenu(false);
   });
@@ -150,7 +126,6 @@
     if (e.key === "Escape") definirMenu(false);
   });
 
-  // ---------- 5a. Header e barra de progresso (sem animação, só estado) ----------
   const header = document.querySelector("header");
   let ultimoY = scrollY;
 
@@ -165,10 +140,8 @@
     ultimoY = y;
   }
 
-  // Quem navega pelo teclado precisa ver o menu.
   header.addEventListener("focusin", () => header.classList.remove("escondido"));
 
-  // A partir daqui, só efeitos de movimento.
   if (reduzir) {
     addEventListener("scroll", atualizarHeader, { passive: true });
     atualizarHeader();
@@ -177,9 +150,6 @@
 
   raiz.classList.add("anima");
 
-  // ---------- 4. Revelação ao rolar ----------
-  // Em grupos, cada filho ganha um índice: o CSS usa --i para atrasar um
-  // pouquinho cada um, e eles entram em sequência.
   document.querySelectorAll("[data-revelar-grupo]").forEach((grupo) => {
     grupo.querySelectorAll("[data-revelar]").forEach((el, i) => {
       el.style.setProperty("--i", i);
@@ -201,7 +171,6 @@
     .querySelectorAll("[data-revelar], h1, #contato h2, .simbolo, .matriz")
     .forEach((el) => observador.observe(el));
 
-  // ---------- 5b. Parallax ----------
   const inicio = document.getElementById("inicio");
   const camadas = [...document.querySelectorAll("[data-vel]")].map((el) => ({
     el,
@@ -212,7 +181,6 @@
     direcao: parseFloat(el.dataset.desliza),
   }));
 
-  // O mouse no topo mexe as camadas; a mola deixa o movimento macio.
   const mouseX = new Mola(0, { rigidez: 60, amortecimento: 14 });
   const mouseY = new Mola(0, { rigidez: 60, amortecimento: 14 });
 
@@ -223,7 +191,6 @@
     const y = scrollY;
     const alturaInicio = inicio.offsetHeight;
 
-    // camadas do símbolo: quanto maior o data-vel, mais rápido sobe
     if (y < alturaInicio + 200) {
       camadas.forEach(({ el, vel }) => {
         const dx = mouseX.valor * vel * 40;
@@ -232,8 +199,6 @@
       });
     }
 
-    // linhas do título de contato andam para lados opostos
-    // (no celular andam menos, para não sair da tela)
     const distancia = Math.min(80, innerWidth * 0.04);
     deslizantes.forEach(({ el, direcao }) => {
       const caixa = el.getBoundingClientRect();
@@ -261,7 +226,6 @@
     animar(cena);
   }
 
-  // ---------- 5c. Eventos de rolagem e mouse ----------
   addEventListener(
     "scroll",
     () => {
@@ -288,10 +252,6 @@
   atualizarHeader();
   acordarCena();
 
-  // ---------- 7. Toque com mola + botões magnéticos ----------
-  // Ao apertar, o elemento encolhe; ao soltar, a mola devolve com um
-  // pequeno balanço. Usamos as propriedades "scale" e "translate" (e não
-  // "transform") para não brigar com a animação de revelação.
   const tocaveis = document.querySelectorAll(
     ".botao, .bloco-cta, .menu-botao, .servico, .projeto, .pessoa"
   );
@@ -299,7 +259,7 @@
   tocaveis.forEach((el) => {
     const forte = el.matches(".botao, .bloco-cta, .menu-botao");
     const encolhe = forte ? 0.93 : 0.98;
-    // Ímã só nos botões (o bloco grande se mexeria demais).
+
     const magnetico = temMouse && el.matches(".botao");
 
     const escala = new Mola(1, { rigidez: 420, amortecimento: 20 });
@@ -345,7 +305,7 @@
     if (magnetico) {
       el.addEventListener("pointermove", (e) => {
         const caixa = el.getBoundingClientRect();
-        // puxa de leve na direção do cursor, no máximo 6px para os lados e 4px para cima/baixo
+
         const limitar = (valor, max) => Math.max(-max, Math.min(max, valor));
         x.alvo = limitar((e.clientX - (caixa.left + caixa.width / 2) + x.valor) * 0.15, 6);
         y.alvo = limitar((e.clientY - (caixa.top + caixa.height / 2) + y.valor) * 0.2, 4);
@@ -354,8 +314,6 @@
     }
   });
 
-  // ---------- 9. Acordeão das dúvidas ----------
-  // A altura da resposta abre e fecha com mola, no lugar do "pulo" padrão.
   document.querySelectorAll(".perguntas details").forEach((item) => {
     const pergunta = item.querySelector("summary");
     const resposta = item.querySelector(".resposta");
