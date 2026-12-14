@@ -161,11 +161,34 @@ h3 {
 }
 
 .destaque > span {
-  background: var(--roxo);
-  padding: 0.02em 0.1em 0;
   margin-left: -0.1em;
+}
+
+/* a barra é inline: quando a frase quebra, cada linha ganha a sua própria barra */
+.barra {
+  /* pinta só a faixa da altura das letras (19% a 80% da caixa da Anton):
+     assim a barra de uma linha não cobre o texto da linha de cima */
+  background: linear-gradient(
+    transparent 19%,
+    var(--roxo) 19%,
+    var(--roxo) 80%,
+    transparent 80%
+  );
+  padding: 0 0.1em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
+}
+
+/* setas desenhadas em SVG (no iPhone, ↗ em texto vira emoji) */
+.seta {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: square;
+  vertical-align: -0.1em;
 }
 
 .meta {
@@ -240,10 +263,12 @@ h3 {
   color: var(--lavanda);
 }
 
-.botao-principal:hover {
-  background: var(--lavanda);
-  border-color: var(--lavanda);
-  color: var(--preto);
+@media (hover: hover) {
+  .botao-principal:hover {
+    background: var(--lavanda);
+    border-color: var(--lavanda);
+    color: var(--preto);
+  }
 }
 
 .botao-secundario {
@@ -251,18 +276,22 @@ h3 {
   background: transparent;
 }
 
-.botao-secundario:hover {
-  background: var(--lavanda);
-  border-color: var(--lavanda);
-  color: var(--preto);
+@media (hover: hover) {
+  .botao-secundario:hover {
+    background: var(--lavanda);
+    border-color: var(--lavanda);
+    color: var(--preto);
+  }
 }
 
-/* dentro dos blocos lavanda os hovers invertem para o preto */
-.intro .botao:hover,
-.chamada .botao:hover {
-  background: var(--preto);
-  border-color: var(--preto);
-  color: var(--lavanda);
+@media (hover: hover) {
+  /* dentro dos blocos lavanda os hovers invertem para o preto */
+  .intro .botao:hover,
+  .chamada .botao:hover {
+    background: var(--preto);
+    border-color: var(--preto);
+    color: var(--lavanda);
+  }
 }
 
 .chamada {
@@ -399,8 +428,10 @@ nav ul a::after {
   transition: scale 0.5s var(--mola);
 }
 
-nav ul a:hover::after {
-  scale: 1 1;
+@media (hover: hover) {
+  nav ul a:hover::after {
+    scale: 1 1;
+  }
 }
 
 /* botão de 3 traços: cada traço é um <span>; ao abrir, viram um X */
@@ -490,6 +521,10 @@ nav ul a:hover::after {
   height: 32px;
   background: var(--roxo);
   font-size: 18px;
+}
+
+.seta-canto .seta {
+  display: block;
 }
 
 .simbolo {
@@ -646,8 +681,10 @@ nav ul a:hover::after {
   transition: background-color 0.3s;
 }
 
-.servico:hover {
-  background: rgba(242, 239, 248, 0.04);
+@media (hover: hover) {
+  .servico:hover {
+    background: rgba(242, 239, 248, 0.04);
+  }
 }
 
 .servico .numero {
@@ -714,8 +751,10 @@ nav ul a:hover::after {
   transition: translate 0.5s var(--mola);
 }
 
-.projeto:hover .numero {
-  translate: 8px 0;
+@media (hover: hover) {
+  .projeto:hover .numero {
+    translate: 8px 0;
+  }
 }
 
 /* a miniatura é um "container": as medidas em cqw dentro dela são
@@ -734,8 +773,10 @@ nav ul a:hover::after {
   transition: scale 0.6s var(--mola);
 }
 
-.projeto:hover .miniatura > * {
-  scale: 1.06;
+@media (hover: hover) {
+  .projeto:hover .miniatura > * {
+    scale: 1.06;
+  }
 }
 
 /* mini versão do topo do site: logo, menu, título, papel e círculo */
@@ -851,8 +892,10 @@ nav ul a:hover::after {
   transition: translate 0.5s var(--mola);
 }
 
-.projeto:hover .projeto-link svg {
-  translate: 4px -4px;
+@media (hover: hover) {
+  .projeto:hover .projeto-link svg {
+    translate: 4px -4px;
+  }
 }
 
 .linha-chamada {
@@ -874,8 +917,10 @@ nav ul a:hover::after {
   line-height: 1;
 }
 
-.linha-chamada:hover {
-  opacity: 1;
+@media (hover: hover) {
+  .linha-chamada:hover {
+    opacity: 1;
+  }
 }
 
 .passos {
@@ -903,8 +948,10 @@ nav ul a:hover::after {
   transition: rotate 0.6s var(--mola);
 }
 
-.passo:hover svg {
-  rotate: -8deg;
+@media (hover: hover) {
+  .passo:hover svg {
+    rotate: -8deg;
+  }
 }
 
 .passo h3 {
@@ -1049,8 +1096,10 @@ nav ul a:hover::after {
   transition: filter 0.4s;
 }
 
-.pessoa:hover img {
-  filter: none;
+@media (hover: hover) {
+  .pessoa:hover img {
+    filter: none;
+  }
 }
 
 .foto-vazia {
@@ -1192,9 +1241,11 @@ nav ul a:hover::after {
   opacity: 0.85;
 }
 
-.contato-info a:hover {
-  opacity: 1;
-  color: var(--roxo-mais-claro);
+@media (hover: hover) {
+  .contato-info a:hover {
+    opacity: 1;
+    color: var(--roxo-mais-claro);
+  }
 }
 
 .bloco-cta {
@@ -1214,9 +1265,11 @@ nav ul a:hover::after {
     color 0.25s;
 }
 
-.bloco-cta:hover {
-  background: var(--roxo);
-  color: var(--lavanda);
+@media (hover: hover) {
+  .bloco-cta:hover {
+    background: var(--roxo);
+    color: var(--lavanda);
+  }
 }
 
 .bloco-cta .seta-canto {
@@ -1260,8 +1313,10 @@ body > footer small {
   font-size: inherit;
 }
 
-body > footer a:hover {
-  opacity: 1;
+@media (hover: hover) {
+  body > footer a:hover {
+    opacity: 1;
+  }
 }
 
 /* ---------- Movimento (só quando o JS liga a classe .anima) ---------- */
