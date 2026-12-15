@@ -696,7 +696,7 @@ nav ul a::after {
   pointer-events: none;
   background: radial-gradient(
     circle at var(--mx, 50%) var(--my, 50%),
-    rgba(242, 239, 248, 0.14),
+    rgba(242, 239, 248, 0.06),
     transparent 45%
   );
   opacity: var(--brilho, 0);
@@ -1231,7 +1231,7 @@ nav ul a::after {
   pointer-events: none;
   background: radial-gradient(
     circle at var(--mx, 50%) var(--my, 50%),
-    rgba(242, 239, 248, 0.12),
+    rgba(242, 239, 248, 0.05),
     transparent 45%
   );
   opacity: var(--brilho, 0);
