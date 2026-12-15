@@ -249,51 +249,6 @@
     });
   }
 
-  if (temMouse) {
-    const lanterna = document.createElement("div");
-    lanterna.className = "lanterna";
-    lanterna.setAttribute("aria-hidden", "true");
-    document.body.prepend(lanterna);
-    const luzX = new Mola(innerWidth / 2, { rigidez: 60, amortecimento: 14 });
-    const luzY = new Mola(innerHeight / 2, { rigidez: 60, amortecimento: 14 });
-    let luzAtiva = false;
-    let primeira = true;
-
-    function moverLuz(dt) {
-      luzX.passo(dt);
-      luzY.passo(dt);
-      lanterna.style.translate = `${luzX.valor.toFixed(1)}px ${luzY.valor.toFixed(1)}px`;
-      if (luzX.parada && luzY.parada) {
-        luzAtiva = false;
-        return false;
-      }
-    }
-
-    document.addEventListener(
-      "pointermove",
-      (e) => {
-        if (e.pointerType !== "mouse") return;
-        luzX.alvo = e.clientX;
-        luzY.alvo = e.clientY;
-        if (primeira) {
-          luzX.valor = e.clientX;
-          luzY.valor = e.clientY;
-          primeira = false;
-        }
-        lanterna.classList.add("acesa");
-        if (!luzAtiva) {
-          luzAtiva = true;
-          animar(moverLuz);
-        }
-      },
-      { passive: true }
-    );
-
-    document.documentElement.addEventListener("pointerleave", () => {
-      lanterna.classList.remove("acesa");
-    });
-  }
-
   atualizarHeader();
   acordarCena();
 
