@@ -314,6 +314,46 @@
     }
   });
 
+  function brilhoNoCursor(area, face) {
+    const brilho = new Mola(0, { rigidez: 120, amortecimento: 20 });
+    let ativo = false;
+
+    function desenhar(dt) {
+      brilho.passo(dt);
+      face.style.setProperty("--brilho", Math.max(0, brilho.valor).toFixed(3));
+      if (brilho.parada) {
+        ativo = false;
+        return false;
+      }
+    }
+
+    function acordar() {
+      if (ativo) return;
+      ativo = true;
+      animar(desenhar);
+    }
+
+    area.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const caixa = area.getBoundingClientRect();
+      face.style.setProperty("--mx", `${(((e.clientX - caixa.left) / caixa.width) * 100).toFixed(1)}%`);
+      face.style.setProperty("--my", `${(((e.clientY - caixa.top) / caixa.height) * 100).toFixed(1)}%`);
+      brilho.alvo = 1;
+      acordar();
+    });
+
+    area.addEventListener("pointerleave", () => {
+      brilho.alvo = 0;
+      acordar();
+    });
+  }
+
+  if (temMouse) {
+    document.querySelectorAll(".servico, .pessoa").forEach((cartao) => {
+      brilhoNoCursor(cartao, cartao.querySelector(".servico-face, .pessoa-face"));
+    });
+  }
+
   document.querySelectorAll(".perguntas details").forEach((item) => {
     const pergunta = item.querySelector("summary");
     const resposta = item.querySelector(".resposta");
